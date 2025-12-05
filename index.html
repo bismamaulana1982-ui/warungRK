@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WarungRK - Angkringan Tradisional</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #b69b92 0%, #4a2c1a 100%);
+            color: #f5f5f5;
+            line-height: 1.6;
+        }
+
+        .navbar {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 1rem 5%;+
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .navbar-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ff8c42;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .cart-btn {
+            background: #ff8c42;
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .cart-btn:hover {
+            background: #ff6b1a;
+            transform: scale(1.05);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: red;
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .hero {
+            margin-top: 70px;
+            padding: 4rem 5%;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23654321" width="1200" height="600"/><circle cx="200" cy="150" r="80" fill="%23ff8c42" opacity="0.1"/><circle cx="900" cy="400" r="100" fill="%23ff8c42" opacity="0.1"/></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: #ff8c42;
+            margin-bottom: 1rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #f0e68c;
+            margin-bottom: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #ff8c42;
+            margin-bottom: 3rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .menu-item {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            color: #333;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 30px rgba(255, 140, 66, 0.4);
+        }
+
+        .menu-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            background: #f0f0f0;
+        }
+
+        .menu-info {
+            padding: 1.5rem;
+        }
+
+        .menu-name {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #4a2c1a;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-desc {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .menu-price {
+            font-size: 1.3rem;
+            color: #ff6b1a;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .add-to-cart {
+            background: #ff8c42;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            transition: all 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background: #ff6b1a;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            color: #333;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.5);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #ff8c42;
+            padding-bottom: 1rem;
+        }
+
+        .modal-title {
+            font-size: 1.8rem;
+            color: #ff8c42;
+            font-weight: bold;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #666;
+            transition: color 0.3s;
+        }
+
+        .close-btn:hover {
+            color: #ff6b1a;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 1rem;
+        }
+
+        .cart-item-info h3 {
+            color: #4a2c1a;
+            margin-bottom: 0.5rem;
+        }
+
+        .cart-item-price {
+            color: #ff6b1a;
+            font-weight: bold;
+        }
+
+        .remove-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .remove-btn:hover {
+            background: #c82333;
+        }
+
+        .cart-total {
+            text-align: right;
+            font-size: 1.5rem;
+            color: #4a2c1a;
+            font-weight: bold;
+            margin: 1.5rem 0;
+            padding-top: 1rem;
+            border-top: 2px solid #ff8c42;
+        }
+
+        .checkout-form {
+            margin-top: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #4a2c1a;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #ff8c42;
+        }
+
+        .checkout-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            font-size: 1.1rem;
+            margin-top: 1rem;
+            transition: all 0.3s;
+        }
+
+        .checkout-btn:hover {
+            background: #218838;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+        }
+
+    .team-photo  {
+
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px solid #ff8c42;
+            border-radius: 10px;
+            height: auto;
+             box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .team-img {
+            width: 50%;
+            max-width: 50%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        footer {
+            background: rgba(0,0,0,0.9);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            color: #f0e68c;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="logo">WarungRK</div>
+            <button class="cart-btn" id="cartBtn">
+                🛒 Keranjang
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Selamat Datang di WarungRK</h1>
+        <p>Angkringan Tradisional Dengan Cita Rasa Autentik Khas Jawa</p>
+    </section>
+
+    <div class="container">
+        <h2 class="section-title">Menu Pilihan</h2>
+        <div class="menu-grid" id="menuGrid">
+            <!-- Menu items will be inserted here -->
+        </div>
+    </div>
+
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Keranjang Belanja</h2>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <div id="cartItems"></div>
+            <div class="checkout-form" id="checkoutForm" style="display: none;">
+                <div class="form-group">
+                    <label for="customerName">Nama:</label>
+                    <input type="text" id="customerName" placeholder="Masukkan nama Anda" required>
+                </div>
+                <div class="form-group">
+                    <label for="customerPhone">No. WhatsApp:</label>
+                    <input type="tel" id="customerPhone" placeholder="08xxxxxxxxxx" required>
+                </div>
+                <div class="form-group">
+                    <label for="customerAddress">Alamat Pengiriman:</label>
+                    <textarea id="customerAddress" rows="3" placeholder="Masukkan alamat lengkap" required></textarea>
+                </div>
+                <button class="checkout-btn" id="checkoutBtn">Pesan via WhatsApp</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="team-photo">
+
+        <img src="img/img1.jpeg" alt="Tim WarungRK" class="team-img">
+
+    </div>
+
+
+
+    <footer>
+        <p>&copy; 2025 WarungRK - Angkringan Tradisional | Dibuat dengan cinta</p>
+    </footer>
+
+    <script>
+        // Menu data
+        const menuData = [
+            {
+                id: 1,
+                name: 'Nasi Kucing',
+                description: 'Nasi dengan ikan teri, sambal, dan tempe',
+                price: 5000,
+                image: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=400&h=300&fit=crop'
+            },
+            {
+                id: 2,
+                name: 'Sate Usus',
+                description: 'Sate usus ayam dengan bumbu kacang',
+                price: 8000,
+                image: 'https://images.unsplash.com/photo-1529563021893-cc83c992d75d?w=400&h=300&fit=crop'
+            },
+            {
+                id: 3,
+                name: 'Gorengan Mix',
+                description: 'Tahu, tempe, pisang goreng',
+                price: 3000,
+                image: 'https://images.unsplash.com/photo-1598511726623-d2e9996892f0?w=400&h=300&fit=crop'
+            },
+            {
+                id: 4,
+                name: 'Wedang Jahe',
+                description: 'Minuman jahe hangat tradisional',
+                price: 4000,
+                image: 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=400&h=300&fit=crop'
+            },
+            {
+                id: 6,
+                name: 'Sate Kikil',
+                description: 'Sate kikil sapi empuk',
+                price: 10000,
+                image: 'https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=400&h=300&fit=crop'
+            },
+            {
+                id: 7,
+                name: 'Wedang Uwuh',
+                description: 'Minuman rempah khas Jogja',
+                price: 5000,
+                image: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=400&h=300&fit=crop'
+            },
+            {
+                id: 8,
+                name: 'Ramen',
+                description: 'Ramen dengan kuah creamy',
+                price: 7000,
+                image: 'https://images.unsplash.com/photo-1617093727343-374698b1b08d?w=400&h=300&fit=crop'
+            },
+            {
+                id: 9,
+                name: 'Steak',
+                description: 'Dengan olahan daging premium',
+                price: 12000,
+                image: 'https://images.unsplash.com/photo-1633237308525-cd587cf71926?w=400&h=300&fit=crop'
+            },
+            {
+                id: 11,
+                name: 'Sate Klatak',
+                description: 'Sate kambing khas Jogja',
+                price: 18000,
+                image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400&h=300&fit=crop'
+            },
+            {
+                id: 12,
+                name: 'Es Teh Manis',
+                description: 'Es teh manis segar',
+                price: 3000,
+                image: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&h=300&fit=crop'
+            },
+            {
+                id: 13,
+                name: 'Es Jeruk',
+                description: 'Jus jeruk segar dingin',
+                price: 5000,
+                image: 'https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=400&h=300&fit=crop'
+            },
+            {
+                id: 14,
+                name: 'Kopi Hitam',
+                description: 'Kopi hitam tubruk tradisional',
+                price: 4000,
+                image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=400&h=300&fit=crop'
+            },
+            {
+                id: 16,
+                name: 'Tahu Bacem',
+                description: 'Tahu bacem manis gurih',
+                price: 5000,
+                image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop'
+            },
+            {
+                id: 18,
+                name: 'Ayam Geprek',
+                description: 'Ayam goreng dengan sambal geprek',
+                price: 14000,
+                image: 'https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?w=400&h=300&fit=crop'
+            },
+            {
+                id: 19,
+                name: 'Mie Goreng',
+                description: 'Mie goreng special angkringan',
+                price: 8000,
+                image: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?w=400&h=300&fit=crop'
+            },
+            {
+                id: 20,
+                name: 'Nasi Goreng',
+                description: 'Nasi goreng kampung special',
+                price: 10000,
+                image: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=400&h=300&fit=crop'
+            },
+            {
+                id: 22,
+                name: 'Sate Telur Puyuh',
+                description: 'Sate telur puyuh dengan bumbu kecap',
+                price: 8000,
+                image: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=400&h=300&fit=crop'
+            },
+            {
+                id: 23,
+                name: 'Mendoan Komplit',
+                description: 'Mendoan dengan cabe rawit dan kecap',
+                price: 5000,
+                image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400&h=300&fit=crop'
+            },
+            {
+                id: 24,
+                name: 'Wedang Secang',
+                description: 'Minuman hangat dari kayu secang',
+                price: 5000,
+                image: 'https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=400&h=300&fit=crop'      
+            }            
+        ];
+
+        let cart = [];
+        const menuGrid = document.getElementById('menuGrid');
+        const cartBtn = document.getElementById('cartBtn');
+        const cartModal = document.getElementById('cartModal');
+        const closeModal = document.getElementById('closeModal');
+        const cartCount = document.getElementById('cartCount');
+        const cartItems = document.getElementById('cartItems');
+        const checkoutForm = document.getElementById('checkoutForm');
+        const checkoutBtn = document.getElementById('checkoutBtn');
+
+        // Render menu
+        function renderMenu() {
+            menuGrid.innerHTML = menuData.map(item => `
+                <div class="menu-item">
+                    <img src="${item.image}" alt="${item.name}" class="menu-img" onerror="this.src='https://via.placeholder.com/400x300/8B4513/ffffff?text=${encodeURIComponent(item.name)}'">
+                    <div class="menu-info">
+                        <h3 class="menu-name">${item.name}</h3>
+                        <p class="menu-desc">${item.description}</p>
+                        <div class="menu-price">Rp ${item.price.toLocaleString('id-ID')}</div>
+                        <button class="add-to-cart" onclick="addToCart(${item.id})">Tambah ke Keranjang</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Add to cart
+        function addToCart(id) {
+            const item = menuData.find(m => m.id === id);
+            const existingItem = cart.find(c => c.id === id);
+            
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({...item, quantity: 1});
+            }
+            
+            updateCart();
+        }
+
+        // Update cart
+        function updateCart() {
+            cartCount.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+            renderCart();
+        }
+
+        // Render cart
+        function renderCart() {
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<div class="empty-cart"><p>Keranjang masih kosong</p></div>';
+                checkoutForm.style.display = 'none';
+                return;
+            }
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            cartItems.innerHTML = `
+                ${cart.map(item => `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <h3>${item.name}</h3>
+                            <p class="cart-item-price">Rp ${item.price.toLocaleString('id-ID')} x ${item.quantity}</p>
+                        </div>
+                        <button class="remove-btn" onclick="removeFromCart(${item.id})">Hapus</button>
+                    </div>
+                `).join('')}
+                <div class="cart-total">Total: Rp ${total.toLocaleString('id-ID')}</div>
+            `;
+            
+            checkoutForm.style.display = 'block';
+        }
+
+        // Remove from cart
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCart();
+        }
+
+        // Open cart modal
+        cartBtn.addEventListener('click', () => {
+            cartModal.classList.add('active');
+        });
+
+        // Close cart modal
+        closeModal.addEventListener('click', () => {
+            cartModal.classList.remove('active');
+        });
+
+        // Close modal when clicking outside
+        cartModal.addEventListener('click', (e) => {
+            if (e.target === cartModal) {
+                cartModal.classList.remove('active');
+            }
+        });
+
+        // Checkout
+        checkoutBtn.addEventListener('click', () => {
+            const name = document.getElementById('customerName').value;
+            const phone = document.getElementById('customerPhone').value;
+            const address = document.getElementById('customerAddress').value;
+
+            if (!name || !phone || !address) {
+                alert('Mohon lengkapi semua data!');
+                return;
+            }
+
+            // Create order message
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            let message = `*PESANAN BARU - WarungRK*\n\n`;
+            message += `Nama: ${name}\n`;
+            message += `No. HP: ${phone}\n`;
+            message += `Alamat: ${address}\n\n`;
+            message += `*Detail Pesanan:*\n`;
+            
+            cart.forEach(item => {
+                message += `• ${item.name} x${item.quantity} = Rp ${(item.price * item.quantity).toLocaleString('id-ID')}\n`;
+            });
+            
+            message += `\n*Total: Rp ${total.toLocaleString('id-ID')}*\n\n`;
+            message += `Terima kasih telah memesan! 🙏`;
+
+            // Encode message for WhatsApp
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappNumber = '6282220328649';
+            const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+
+            // Open WhatsApp in new window
+            window.open(whatsappUrl, '_blank');
+
+            // Reset cart
+            cart = [];
+            updateCart();
+            cartModal.classList.remove('active');
+            
+            // Reset form
+            document.getElementById('customerName').value = '';
+            document.getElementById('customerPhone').value = '';
+            document.getElementById('customerAddress').value = '';
+        });
+
+        // Initialize
+        renderMenu();
+    </script>
+</body>
+</html>
